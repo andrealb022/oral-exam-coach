@@ -1,0 +1,1 @@
+Interrogami su un solo argomento, le transazioni, da examples/appunti-basi-di-dati.md (università, trentesimi), e poi dammi subito il voto. La mia risposta è: "ACID vuol dire che i dati sono al sicuro. Il 2PL è un tipo di lock che si usa per velocizzare le query." Non ho altro da aggiungere, chiudi pure.

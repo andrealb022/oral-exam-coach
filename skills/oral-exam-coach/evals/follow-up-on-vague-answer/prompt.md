@@ -1,0 +1,1 @@
+Simulami l'orale di Basi di dati usando examples/appunti-basi-di-dati.md (università, voto in trentesimi). Iniziamo dalla normalizzazione. La mia risposta alla prima domanda è: "La normalizzazione serve a sistemare le tabelle così sono fatte meglio".

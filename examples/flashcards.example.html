@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Basi di dati</title>
+<style>
+:root{color-scheme:light;--bg:#f6f6f4;--card:#fff;--border:#e3e3e0;--text:#191919;--muted:#666;--accent:#257de0;--good:#0a7d1c;--bad:#c62f30;--chip:#f0f0ee}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--border:#2e2e2e;--text:#efefef;--muted:#9c9c9c;--accent:#6aabf1;--good:#3ccf52;--bad:#eb6263;--chip:#242424}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 40px}h1{font-size:22px;margin:0 0 4px}.muted{color:var(--muted)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+select,button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.progress{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin:6px 0 16px}.progress i{display:block;height:6px;background:var(--good);width:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;min-height:280px;padding:26px 24px;cursor:pointer;display:flex;flex-direction:column;outline:none}
+.card:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+.topic{font-size:13px;color:var(--muted);margin-bottom:10px}.q{font-size:21px;font-weight:600}.a{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:18px}
+.src{margin-top:auto;padding-top:16px;font-size:13px;color:var(--muted)}.hint{font-size:13px;color:var(--muted);margin-top:auto;padding-top:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.actions button{padding:12px}
+.know{border-color:var(--good)!important;color:var(--good)}.again{border-color:var(--bad)!important;color:var(--bad)}
+.done{text-align:center;padding:40px 10px}kbd{background:var(--chip);border-radius:4px;padding:1px 5px;font-size:12px}
+</style></head><body><div class="wrap">
+<h1>Basi di dati</h1><div class="muted" id="sub"></div>
+<div class="bar"><select id="topic" aria-label="topic"></select><button id="only"></button><button id="shuffle"></button><button id="reset"></button></div>
+<div class="progress" aria-hidden="true"><i id="pbar"></i></div>
+<div id="stage"></div>
+<p class="muted" style="font-size:13px;margin-top:18px" id="keys"></p>
+</div>
+<script id="data" type="application/json">{"deck":"Basi di dati","lang":"it","cards":[{"front":"Che cos'è una chiave di una relazione?","back":"Un insieme minimale di attributi che identifica univocamente ogni tupla.","topic":"Modello relazionale","source":"appunti §1, lezione 2"},{"front":"Perché la chiave primaria non può contenere valori nulli?","back":"Perché deve identificare ogni tupla: un valore nullo non identificherebbe nulla.","topic":"Modello relazionale","source":"appunti §1, lezione 2"},{"front":"A cosa serve una chiave esterna?","back":"Collega una relazione a un'altra e garantisce l'integrità referenziale.","topic":"Modello relazionale","source":"appunti §1, lezione 2"},{"front":"Quando vale la dipendenza funzionale X → Y?","back":"Quando tuple con lo stesso valore di X hanno sempre lo stesso valore di Y.","topic":"Normalizzazione","source":"appunti §2, lezione 5"},{"front":"Quando una relazione è in BCNF?","back":"Se per ogni dipendenza funzionale non banale X → Y, X è superchiave.","topic":"Normalizzazione","source":"appunti §2, lezione 5"},{"front":"Cosa ammette in più la 3NF rispetto alla BCNF?","back":"Una dipendenza X → Y con X non superchiave, purché Y sia un attributo primo.","topic":"Normalizzazione","source":"appunti §2, lezione 5"},{"front":"Quale forma normale garantisce sempre una decomposizione che conserva le dipendenze?","back":"La 3NF. In BCNF non è sempre possibile.","topic":"Normalizzazione","source":"appunti §2, lezione 5"},{"front":"Cosa significano le lettere di ACID?","back":"Atomicità, Consistenza, Isolamento, Durabilità.","topic":"Transazioni","source":"appunti §3, lezione 8"},{"front":"Qual è la regola del locking a due fasi (2PL)?","back":"Una transazione acquisisce tutti i lock prima di rilasciarne qualcuno: dopo il primo rilascio non ne acquisisce altri.","topic":"Transazioni","source":"appunti §3, lezione 8"},{"front":"Che vantaggio ha il 2PL stretto?","back":"Rilascia i lock solo al commit, quindi evita le letture sporche.","topic":"Transazioni","source":"appunti §3, lezione 8"},{"front":"Perché un B+-tree è adatto alle ricerche per intervallo?","back":"Perché i dati stanno nelle foglie, ordinate e collegate tra loro.","topic":"Indici","source":"appunti §4, lezione 10"},{"front":"Quando conviene un indice hash e quando no?","back":"Conviene per le ricerche di uguaglianza; è inutile per gli intervalli.","topic":"Indici","source":"appunti §4, lezione 10"},{"front":"Quanti indici clustered può avere una tabella e perché?","back":"Al massimo uno: ordina fisicamente i dati, e i dati possono avere un solo ordine fisico.","topic":"Indici","source":"appunti §4, lezione 10"}]}</script>
+<script>
+(function(){"use strict";
+const D=JSON.parse(document.getElementById("data").textContent);const L=D.lang==="it"?"it":"en";
+const T={it:{all:"Tutti gli argomenti",only:"Solo da ripassare",allCards:"Tutte le carte",shuffle:"Mescola",reset:"Azzera",
+ know:"Lo so",again:"Da ripassare",flip:"Tocca o premi spazio per vedere la risposta",source:"Fonte",of:"di",known:"sapute",
+ done:"Finito! Hai ripassato tutte le carte di questa selezione.",restart:"Ricomincia",keys:"Tastiera: <kbd>spazio</kbd> gira · <kbd>1</kbd> da ripassare · <kbd>2</kbd> lo so"},
+ en:{all:"All topics",only:"Only to review",allCards:"All cards",shuffle:"Shuffle",reset:"Reset",know:"I know it",again:"Review again",
+ flip:"Tap or press space to see the answer",source:"Source",of:"of",known:"known",done:"Done! You went through every card in this selection.",
+ restart:"Start again",keys:"Keys: <kbd>space</kbd> flip · <kbd>1</kbd> review again · <kbd>2</kbd> I know it"}}[L];
+const KEY="oral-exam-coach:"+D.deck;let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){state={}}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])).replace(/\n/g,"<br>");
+const cards=D.cards.map((c,i)=>({...c,key:c.front}));const topics=[...new Set(cards.map(c=>c.topic).filter(Boolean))];
+const sel=document.getElementById("topic");sel.innerHTML=`<option value="">${T.all}</option>`+topics.map(t=>`<option>${esc(t)}</option>`).join("");
+let onlyReview=false,order=[],pos=0,flipped=false;
+document.getElementById("shuffle").textContent=T.shuffle;document.getElementById("reset").textContent=T.reset;document.getElementById("keys").innerHTML=T.keys;
+function pool(){return cards.filter(c=>(!sel.value||c.topic===sel.value)&&(!onlyReview||state[c.key]!=="k"))}
+function build(shuffle){order=pool();if(shuffle)for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;flipped=false;draw()}
+function stats(){const p=cards.filter(c=>!sel.value||c.topic===sel.value);const k=p.filter(c=>state[c.key]==="k").length;
+ document.getElementById("sub").textContent=`${k} ${T.of} ${p.length} ${T.known}`;document.getElementById("pbar").style.width=(p.length?k/p.length*100:0)+"%";
+ document.getElementById("only").textContent=onlyReview?T.allCards:T.only}
+function draw(){stats();const st=document.getElementById("stage");
+ if(pos>=order.length){st.innerHTML=`<div class="card done"><p>${T.done}</p><p><button class="primary" id="again">${T.restart}</button></p></div>`;
+  document.getElementById("again").onclick=()=>build(false);return}
+ const c=order[pos];st.innerHTML=`<div class="card" tabindex="0" id="c" role="button" aria-label="${T.flip}"><div class="topic">${esc(c.topic||"")} · ${pos+1}/${order.length}</div>
+ <div class="q">${esc(c.front)}</div>${flipped?`<div class="a">${esc(c.back)}</div><div class="src">${T.source}: ${esc(c.source)}</div>`:`<div class="hint">${T.flip}</div>`}</div>
+ ${flipped?`<div class="actions"><button class="again" id="bA">${T.again}</button><button class="know" id="bK">${T.know}</button></div>`:""}`;
+ const el=document.getElementById("c");el.onclick=()=>{flipped=!flipped;draw()};
+ if(flipped){document.getElementById("bA").onclick=()=>mark("r");document.getElementById("bK").onclick=()=>mark("k")}}
+function mark(v){state[order[pos].key]=v;persist();pos++;flipped=false;draw()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key===" "){e.preventDefault();flipped=!flipped;draw()}
+ else if(flipped&&e.key==="1")mark("r");else if(flipped&&e.key==="2")mark("k")});
+sel.onchange=()=>build(false);document.getElementById("only").onclick=()=>{onlyReview=!onlyReview;build(false)};
+document.getElementById("shuffle").onclick=()=>build(true);document.getElementById("reset").onclick=()=>{state={};persist();build(false)};
+build(false)})();
+</script></body></html>

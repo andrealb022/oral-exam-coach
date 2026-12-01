@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: build-map-and-cards
+expected_outcome: |
+  Builds a topic map with sources from the notes, asks or uses the chosen
+  format, and produces an Anki deck whose cards all cite the notes.
+---
+tags: [oral-exam-coach]
+max_turns: 25
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Bash]

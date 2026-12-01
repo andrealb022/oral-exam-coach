@@ -1,0 +1,6 @@
+{"topics": [
+ {"id": "modello-relazionale", "title": "Modello relazionale e chiavi", "points": ["relazione e tupla", "chiave e chiave primaria (no null)", "chiave esterna e integrità referenziale"], "sources": ["appunti-basi-di-dati.md §1 (lezione 2)"]},
+ {"id": "normalizzazione", "title": "Normalizzazione: 3NF e BCNF", "points": ["dipendenza funzionale", "BCNF: X superchiave", "3NF: Y attributo primo", "anomalie", "decomposizione senza perdita e conservazione delle dipendenze"], "sources": ["appunti-basi-di-dati.md §2 (lezione 5)"], "weight": 1.5},
+ {"id": "transazioni", "title": "Transazioni, ACID e 2PL", "points": ["le quattro proprietà ACID", "2PL e serializzabilità", "2PL stretto e letture sporche"], "sources": ["appunti-basi-di-dati.md §3 (lezione 8)"]},
+ {"id": "indici", "title": "Indici: B+-tree, hash, clustered", "points": ["B+-tree e intervalli", "hash e uguaglianza", "un solo indice clustered"], "sources": ["appunti-basi-di-dati.md §4 (lezione 10)"]}
+]}

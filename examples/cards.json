@@ -1,0 +1,15 @@
+{"cards": [
+ {"topic": "Modello relazionale", "front": "Che cos'è una chiave di una relazione?", "back": "Un insieme minimale di attributi che identifica univocamente ogni tupla.", "source": "appunti §1, lezione 2"},
+ {"topic": "Modello relazionale", "front": "Perché la chiave primaria non può contenere valori nulli?", "back": "Perché deve identificare ogni tupla: un valore nullo non identificherebbe nulla.", "source": "appunti §1, lezione 2"},
+ {"topic": "Modello relazionale", "front": "A cosa serve una chiave esterna?", "back": "Collega una relazione a un'altra e garantisce l'integrità referenziale.", "source": "appunti §1, lezione 2"},
+ {"topic": "Normalizzazione", "front": "Quando vale la dipendenza funzionale X → Y?", "back": "Quando tuple con lo stesso valore di X hanno sempre lo stesso valore di Y.", "source": "appunti §2, lezione 5"},
+ {"topic": "Normalizzazione", "front": "Quando una relazione è in BCNF?", "back": "Se per ogni dipendenza funzionale non banale X → Y, X è superchiave.", "source": "appunti §2, lezione 5"},
+ {"topic": "Normalizzazione", "front": "Cosa ammette in più la 3NF rispetto alla BCNF?", "back": "Una dipendenza X → Y con X non superchiave, purché Y sia un attributo primo.", "source": "appunti §2, lezione 5"},
+ {"topic": "Normalizzazione", "front": "Quale forma normale garantisce sempre una decomposizione che conserva le dipendenze?", "back": "La 3NF. In BCNF non è sempre possibile.", "source": "appunti §2, lezione 5"},
+ {"topic": "Transazioni", "front": "Cosa significano le lettere di ACID?", "back": "Atomicità, Consistenza, Isolamento, Durabilità.", "source": "appunti §3, lezione 8"},
+ {"topic": "Transazioni", "front": "Qual è la regola del locking a due fasi (2PL)?", "back": "Una transazione acquisisce tutti i lock prima di rilasciarne qualcuno: dopo il primo rilascio non ne acquisisce altri.", "source": "appunti §3, lezione 8"},
+ {"topic": "Transazioni", "front": "Che vantaggio ha il 2PL stretto?", "back": "Rilascia i lock solo al commit, quindi evita le letture sporche.", "source": "appunti §3, lezione 8"},
+ {"topic": "Indici", "front": "Perché un B+-tree è adatto alle ricerche per intervallo?", "back": "Perché i dati stanno nelle foglie, ordinate e collegate tra loro.", "source": "appunti §4, lezione 10"},
+ {"topic": "Indici", "front": "Quando conviene un indice hash e quando no?", "back": "Conviene per le ricerche di uguaglianza; è inutile per gli intervalli.", "source": "appunti §4, lezione 10"},
+ {"topic": "Indici", "front": "Quanti indici clustered può avere una tabella e perché?", "back": "Al massimo uno: ordina fisicamente i dati, e i dati possono avere un solo ordine fisico.", "source": "appunti §4, lezione 10"}
+]}

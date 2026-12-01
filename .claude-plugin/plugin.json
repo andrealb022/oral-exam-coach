@@ -1,0 +1,10 @@
+{
+  "name": "oral-exam-coach",
+  "version": "1.0.0",
+  "description": "Prepares students for oral exams from their course material: topic map, flashcards (Anki deck or HTML) and mock oral exams with follow-up questions, a grade and progress tracking.",
+  "author": { "name": "andrealb022", "url": "https://github.com/andrealb022" },
+  "homepage": "https://github.com/andrealb022/oral-exam-coach",
+  "repository": "https://github.com/andrealb022/oral-exam-coach",
+  "license": "MIT",
+  "keywords": ["study", "students", "oral-exam", "flashcards", "anki", "spaced-repetition", "university", "claude-skill", "agent-skills"]
+}

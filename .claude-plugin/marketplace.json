@@ -1,0 +1,12 @@
+{
+  "name": "andrealb022-skills",
+  "description": "Agent skills by andrealb022",
+  "owner": { "name": "andrealb022", "url": "https://github.com/andrealb022" },
+  "plugins": [
+    {
+      "name": "oral-exam-coach",
+      "source": "./",
+      "description": "Prepares students for oral exams: topic map, flashcards (Anki or HTML) and mock oral exams with follow-ups, a grade and progress tracking."
+    }
+  ]
+}
