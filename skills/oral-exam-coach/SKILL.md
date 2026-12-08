@@ -2,6 +2,7 @@
 name: oral-exam-coach
 description: Prepares students for oral exams from their course material - topic map, flashcards (Anki deck or HTML), and mock oral exams with follow-up questions, a grade and progress tracking.
 license: MIT
+compatibility: Requires Python 3.11+ (standard library only, no network access).
 ---
 
 # Oral Exam Coach

@@ -121,6 +121,14 @@ npx skills add andrealb022/oral-exam-coach -g     # all projects
 The agent needs to be able to run Python 3.11+.
 </details>
 
+<details>
+<summary><b>Agensi: one-click install</b></summary>
+
+Oral Exam Coach is also on [Agensi](https://agensi.io), the skill marketplace for
+Claude Code, Codex, Cursor and other agents. Install it from there and new
+versions reach your agent automatically.
+</details>
+
 ### Usage
 
 Open the folder with your course material, then ask, for example:
@@ -259,6 +267,14 @@ npx skills add andrealb022/oral-exam-coach -g     # tutti i progetti
 ```
 
 L'agente deve poter eseguire Python 3.11 o successivo.
+</details>
+
+<details>
+<summary><b>Agensi: installazione in un clic</b></summary>
+
+Oral Exam Coach è anche su [Agensi](https://agensi.io), il marketplace di skill per
+Claude Code, Codex, Cursor e altri agenti. Installala da lì e le nuove
+versioni arrivano all'agente in automatico.
 </details>
 
 ### Come si usa
